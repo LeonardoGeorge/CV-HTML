@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currículo - Leonardo George</title>
+    <style>
+        :root {
+            --primary-color: #0066cc;
+            --secondary-color: #cc0000;
+            --accent-color: #009900;
+            --light-bg: #f5f7fa;
+            --dark-text: #333333;
+            --light-text: #666666;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark-text);
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .resume-container {
+            display: flex;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .left-column {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #004d99 100%);
+            color: white;
+            padding: 40px 30px;
+            width: 35%;
+            min-width: 300px;
+        }
+
+        .right-column {
+            padding: 40px;
+            width: 65%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .name {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .title {
+            font-size: 18px;
+            font-weight: 400;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        .location {
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .left-column .section-title {
+            border-bottom-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .right-column .section-title {
+            color: var(--primary-color);
+            border-bottom-color: #e0e0e0;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 15px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .skill-tag {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .experience-item,
+        .education-item {
+            margin-bottom: 25px;
+        }
+
+        .experience-header,
+        .education-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .company,
+        .school {
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--primary-color);
+        }
+
+        .period {
+            color: var(--light-text);
+            font-weight: 500;
+        }
+
+        .role,
+        .degree {
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .description {
+            color: var(--light-text);
+            font-size: 15px;
+        }
+
+        .responsibilities {
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+
+        .responsibilities li {
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        .certifications {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .cert-badge {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .highlight-box {
+            background: linear-gradient(to right, rgba(0, 102, 204, 0.1), rgba(0, 153, 0, 0.1));
+            border-left: 4px solid var(--accent-color);
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .highlight-title {
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+    </style>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+
+<body>
+
+    <div class="resume-container">
+
+        <!-- COLUNA ESQUERDA -->
+        <div class="left-column">
+
+            <div class="header">
+                <h1 class="name">Leonardo George M. P. Dias</h1>
+                <div class="title">Desenvolvedor Full-Stack PHP/Laravel</div>
+                <div class="location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    Conchal, São Paulo, Brasil
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-address-card"></i> Contato</h2>
+                <div class="contact-info">
+
+                    <div class="contact-item"><i class="fab fa-whatsapp icon"></i> 19 9 9291-0374</div>
+                    <div class="contact-item"><i class="fas fa-envelope icon"></i> leonardogeorge30@proton.me</div>
+                    <div class="contact-item"><i class="fas fa-envelope icon"></i> leonardogeorge30@gmail.com</div>
+                    <div class="contact-item"><i class="fab fa-linkedin icon"></i>
+                        linkedin.com/in/leonardo-george-m-p-dias-65723230b</div>
+                    <div class="contact-item"><i class="fas fa-home icon"></i> Av. Manoel Gonçalves Neto, 2400 -
+                        Conchal/SP</div>
+
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-star"></i> Competências</h2>
+
+                <div class="skills-grid">
+                    <div class="skill-tag">Sistemas de Qualidade</div>
+                    <div class="skill-tag">Rotinas Industriais</div>
+                    <div class="skill-tag">Organização e Controle</div>
+                    <div class="skill-tag">Química Básica</div>
+                    <div class="skill-tag">Laboratório</div>
+                    <div class="skill-tag">APIs RESTful</div>
+                    <div class="skill-tag">Banco de Dados</div>
+                    <div class="skill-tag">Integração de Sistemas</div>
+                </div>
+
+            </div>
+
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-certificate"></i> Certificações</h2>
+
+                <div class="certifications">
+                    <div class="cert-badge">Bancos de Dados</div>
+                    <div class="cert-badge">SQL</div>
+                    <div class="cert-badge">PHP & PDO</div>
+                    <div class="cert-badge">Laravel API</div>
+                    <div class="cert-badge">Docker</div>
+                    <div class="cert-badge">Git</div>
+                    <div class="cert-badge">HTML/CSS</div>
+                    <div class="cert-badge">JavaScript</div>
+                </div>
+
+            </div>
+
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-code"></i> Tecnologias</h2>
+
+                <div class="skills-grid">
+                    <div class="skill-tag">PHP 7/8</div>
+                    <div class="skill-tag">Laravel</div>
+                    <div class="skill-tag">MySQL</div>
+                    <div class="skill-tag">PostgreSQL</div>
+                    <div class="skill-tag">Tailwind CSS</div>
+                    <div class="skill-tag">Git</div>
+                    <div class="skill-tag">APIs REST</div>
+                    <div class="skill-tag">JavaScript</div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- COLUNA DIREITA -->
+        <div class="right-column">
+
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-user"></i> Resumo Profissional</h2>
+
+                <p class="description">
+                    Desenvolvedor Full-Stack especializado em PHP/Laravel, com experiência em sistemas de alta
+                    performance e integração de dados.
+                    Além da área de tecnologia, possuo forte capacidade de adaptação e habilidades práticas que me
+                    tornam apto para atuar também
+                    em ambientes industriais, contribuindo para processos produtivos, organização, controle de qualidade
+                    e suporte técnico.
+                </p>
+
+                <p class="description" style="margin-top: 10px;">
+                    Minha vivência em laboratório químico e conhecimentos adquiridos em cursos superiores relacionados à
+                    saúde ampliam minha
+                    capacidade de compreender processos industriais que envolvem espumação, controle de substâncias,
+                    manuseio seguro de materiais
+                    e aplicação de técnicas básicas de laboratório.
+                </p>
+
+                <div class="highlight-box">
+                    <div class="highlight-title"><i class="fas fa-flask"></i> Aptidão para Área Química e Industrial
+                    </div>
+
+                    <p class="description">
+                        Experiência acadêmica em laboratório e sólida compreensão de fundamentos químicos aplicáveis a:
+                    </p>
+
+                    <ul class="responsibilities">
+                        <li>Auxiliar em rotinas de espumação e preparação de misturas</li>
+                        <li>Organização e controle de estoque de insumos químicos</li>
+                        <li>Procedimentos seguros de manipulação de materiais</li>
+                        <li>Suporte a testes de qualidade e verificação de densidade/estrutura de espuma</li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-briefcase"></i> Experiência Profissional</h2>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div class="company">OGSTEC</div>
+                        <div class="period">jan 2024 - jul 2024</div>
+                    </div>
+
+                    <div class="role">Desenvolvedor Front-End | Freelancer</div>
+
+                    <div class="description">Mogi Guaçu, São Paulo</div>
+
+                    <ul class="responsibilities">
+                        <li>Atualização e melhoria de interfaces para otimizar eficiência visual</li>
+                        <li>Desenvolvimento de layouts responsivos com HTML e CSS</li>
+                        <li>Implementação de funcionalidades em JavaScript</li>
+                        <li>Colaboração com equipes multidisciplinares</li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Formação Acadêmica</h2>
+
+                <div class="education-item">
+                    <div class="education-header">
+                        <div class="school">Estácio</div>
+                        <div class="period">2025 - 2027</div>
+                    </div>
+                    <div class="degree">Graduação em Banco de Dados</div>
+                    <div class="description">2º semestre</div>
+                </div>
+
+                <div class="education-item">
+                    <div class="education-header">
+                        <div class="school">B7web</div>
+                        <div class="period">2023 - 2024</div>
+                    </div>
+                    <div class="degree">Técnico em Programação</div>
+                    <div class="description">Desenvolvimento Web</div>
+                </div>
+
+                <div class="education-item">
+                    <div class="education-header">
+                        <div class="school">Alura</div>
+                        <div class="period">2023 - 2024</div>
+                    </div>
+                    <div class="degree">Master of Computer Applications</div>
+                    <div class="description">Desenvolvimento Web</div>
+                </div>
+
+            </div>
+
+            <!-- ADIÇÃO DA NOVA SEÇÃO SOLICITADA -->
+
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-flask"></i> Formação Complementar em Saúde & Laboratório</h2>
+
+                <div class="education-item">
+                    <div class="education-header">
+                        <div class="school">Centro Universitário Hermínio Ometto – Uniararas</div>
+                        <div class="period">6º semestre (incompleto)</div>
+                    </div>
+                    <div class="degree">Graduação em Farmácia</div>
+                    <div class="description">
+                        Experiência prática em:
+                        <ul class="responsibilities">
+                            <li>Técnicas laboratoriais de química</li>
+                            <li>Manuseio de reagentes e preparo de soluções</li>
+                            <li>Noções de microscopia e análises básicas</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="education-item">
+                    <div class="education-header">
+                        <div class="school">UNMDP – Universidad Nacional de Mar del Plata (Argentina)</div>
+                        <div class="period">5º semestre (incompleto)</div>
+                    </div>
+
+                    <div class="degree">Graduação em Medicina</div>
+
+                    <div class="description">
+                        Desenvolvimento de:
+                        <ul class="responsibilities">
+                            <li>Habilidades práticas de laboratório</li>
+                            <li>Noções de química geral e orgânica</li>
+                            <li>Rigor técnico e atenção a procedimentos padronizados</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <div class="highlight-title"><i class="fas fa-industry"></i> Perfil Ideal para Assistente Químico de
+                        Espumação</div>
+
+                    <p class="description">
+                        A combinação de minha vivência em laboratórios, entendimento de processos químicos e experiência
+                        com controle técnico
+                        me permite atuar com responsabilidade e precisão em funções industriais ligadas à produção de
+                        espumas, controle de qualidade
+                        e suporte em rotinas de fabricação de estofados.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-bullseye"></i> Objetivo Profissional</h2>
+
+                <p class="description">
+                    Atuar como Desenvolvedor Full-Stack ou em posições técnicas dentro de indústrias como Umaflex e
+                    Estofados Buriti, incluindo
+                    funções de apoio em processos produtivos, controle de qualidade, suporte técnico e rotinas químicas
+                    relacionadas à espumação.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div style="text-align: center; margin-top: 20px; color: #666; font-size: 14px;">
+        <p>Currículo atualizado em 2025</p>
+    </div>
+
+</body>
+
+</html>

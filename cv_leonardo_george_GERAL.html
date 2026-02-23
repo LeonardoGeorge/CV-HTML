@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currículo - Leonardo George</title>
+    <style>
+        :root {
+            --primary-color: #0066cc;
+            --secondary-color: #cc0000;
+            --accent-color: #009900;
+            --light-bg: #f5f7fa;
+            --dark-text: #333333;
+            --light-text: #666666;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark-text);
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .resume-container {
+            display: flex;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        /* Coluna Esquerda */
+        .left-column {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #004d99 100%);
+            color: white;
+            padding: 40px 30px;
+            width: 35%;
+            min-width: 300px;
+        }
+
+        /* Coluna Direita */
+        .right-column {
+            padding: 40px;
+            width: 65%;
+        }
+
+        /* Cabeçalho */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .name {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .title {
+            font-size: 18px;
+            font-weight: 400;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        .location {
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        /* Seções */
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .left-column .section-title {
+            border-bottom-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .right-column .section-title {
+            color: var(--primary-color);
+            border-bottom-color: #e0e0e0;
+        }
+
+        /* Contato */
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 15px;
+        }
+
+        /* Competências */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .skill-tag {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Experiência */
+        .experience-item,
+        .education-item {
+            margin-bottom: 25px;
+        }
+
+        .experience-header,
+        .education-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .company,
+        .school {
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--primary-color);
+        }
+
+        .period {
+            color: var(--light-text);
+            font-weight: 500;
+        }
+
+        .role,
+        .degree {
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .description {
+            color: var(--light-text);
+            font-size: 15px;
+        }
+
+        /* Lista de responsabilidades */
+        .responsibilities {
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+
+        .responsibilities li {
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        /* Certificações */
+        .certifications {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .cert-badge {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Destaque */
+        .highlight-box {
+            background: linear-gradient(to right, rgba(0, 102, 204, 0.1), rgba(0, 153, 0, 0.1));
+            border-left: 4px solid var(--accent-color);
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .highlight-title {
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Responsividade */
+        @media (max-width: 900px) {
+            .resume-container {
+                flex-direction: column;
+            }
+
+            .left-column,
+            .right-column {
+                width: 100%;
+            }
+
+            .left-column {
+                padding: 30px 20px;
+            }
+        }
+
+        @media print {
+            body {
+                padding: 0;
+            }
+
+            .resume-container {
+                box-shadow: none;
+            }
+        }
+
+        .icon {
+            width: 18px;
+            text-align: center;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="resume-container">
+        <!-- Coluna Esquerda -->
+        <div class="left-column">
+            <div class="header">
+                <h1 class="name">Leonardo George M. P. Dias</h1>
+                <div class="title">Desenvolvedor Full-Stack PHP/Laravel</div>
+                <div class="location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    Conchal, São Paulo, Brasil
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-address-card"></i> Contato</h2>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="icon"><i class="fab fa-whatsapp"></i></div>
+                        <div>19 9 9291-0374 (WhatsApp)</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon"><i class="fas fa-envelope"></i></div>
+                        <div>leonardogeorge30@proton.me</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon"><i class="fas fa-envelope"></i></div>
+                        <div>leonardogeorge30@gmail.com</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon"><i class="fab fa-linkedin"></i></div>
+                        <div>linkedin.com/in/leonardo-george-m-p-dias-65723230b</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon"><i class="fas fa-home"></i></div>
+                        <div>Av. Manoel Gonçalves Neto, 2400 - Alemanha, Conchal - SP</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-star"></i> Competências Principais</h2>
+                <div class="skills-grid">
+                    <div class="skill-tag">DevSecOps - Segurança da Informação</div>
+                    <div class="skill-tag">APIs RESTful & SOAP - WebServices</div>
+                    <div class="skill-tag">Banco de Dados</div>
+                    <div class="skill-tag">Docker & DevOps</div>
+                    <div class="skill-tag">Integração de Sistemas</div>
+                    <div class="skill-tag">Dev. PHP/Laravel</div>
+    
+                    
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-certificate"></i> Certificações</h2>
+                <div class="certifications">
+                    <div class="cert-badge">Bancos de Dados</div>
+                    <div class="cert-badge">SQL do Zero</div>
+                    <div class="cert-badge">PDO & PHP</div>
+                    <div class="cert-badge">APIs com Laravel</div>
+                    <div class="cert-badge">JavaScript</div>
+                    <div class="cert-badge">TypeScript</div>
+                    <div class="cert-badge">Python</div>
+                    <div class="cert-badge">Docker</div>
+                    <div class="cert-badge">Computação em Nuvem</div>
+                    
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-code"></i> Tecnologias</h2>
+                <div class="skills-grid">
+                    <div class="skill-tag">PHP 7/8</div>
+                    <div class="skill-tag">Laravel</div>
+                    <div class="skill-tag">MySQL/PostgreSQL</div>
+                    <div class="skill-tag">JavaScript</div>
+                    <div class="skill-tag">TypeScript</div>
+                    <div class="skill-tag">Docker</div>
+                    <div class="skill-tag">Python</div>
+                    <div class="skill-tag">Django</div>
+                    <div class="skill-tag">APIs REST</div>
+                    <div class="skill-tag">AWS/Azure</div>
+                    
+                </div>
+            </div>
+        </div>
+
+        <!-- Coluna Direita -->
+        <div class="right-column">
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-user"></i> Resumo Profissional</h2>
+                <p class="description">
+                    Desenvolvedor Full-Stack especializado em PHP/Laravel com experiência em construção de aplicações
+                    robustas, seguras e de alta performance. Minha trajetória inclui modelagem de dados, otimização de
+                    queries em MySQL/PostgreSQL e desenvolvimento de APIs RESTful bem estruturadas.
+                </p>
+                <p class="description" style="margin-top: 10px;">
+                    No front-end, trabalho com Blade, Tailwind CSS e JavaScript, seguindo sempre boas práticas e padrões
+                    de código limpo. Possuo habilidades em integração de sistemas, soluções de pagamento e aplicações
+                    voltadas para logística e comércio, buscando sempre entregar soluções eficientes e escaláveis.
+                </p>
+
+                <div class="highlight-box">
+                    <div class="highlight-title">
+                        <i class="fas fa-server"></i>
+                        Especialista em Back-End & APIs
+                    </div>
+                    <p class="description">
+                        Desenvolvimento de sistemas robustos com PHP/Laravel, focando em arquitetura escalável,
+                        segurança de dados e otimização de performance. Especializado em:
+                    </p>
+                    <ul class="responsibilities" style="margin-top: 10px;">
+                        <li><strong>Banco de Dados Avançado:</strong> Modelagem relacional, otimização de queries com PDO,
+                            transações ACID e prevenção de SQL injection</li>
+                        <li><strong>APIs RESTful:</strong> Construção de APIs documentadas, autenticação JWT/OAuth,
+                            rate limiting e versionamento</li>
+                        <li><strong>Segurança:</strong> Implementação de proteções contra XSS, CSRF, data sanitization
+                            e criptografia de dados sensíveis</li>
+                        <li><strong>Integrações:</strong> Conexão com múltiplos serviços externos (gateways de pagamento,
+                            APIs de logística, marketplaces) com tratamento de falhas e retry logic</li>
+                        <li><strong>Performance:</strong> Caching estratégico (Redis/Memcached), lazy loading,
+                            query optimization e migrações eficientes</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-briefcase"></i> Experiência Profissional</h2>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div class="company">OGSTEC</div>
+                        <div class="period">jan 2024 - jul 2024 (7 meses)</div>
+                    </div>
+                    <div class="role">Desenvolvedor Front-End | Freelancer</div>
+                    <div class="description">Mogi Guaçu, São Paulo, Brasil</div>
+                    <ul class="responsibilities">
+                        <li>Correção e atualização de interfaces web para melhorar usabilidade e experiência do usuário
+                        </li>
+                        <li>Desenvolvimento de layouts responsivos utilizando HTML semântico e CSS</li>
+                        <li>Implementação de funcionalidades interativas com JavaScript e manipulação do DOM</li>
+                        <li>Colaboração no desenvolvimento de novas funcionalidades e melhorias de desempenho</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Formação Acadêmica</h2>
+
+                <div class="education-item">
+                    <div class="education-header">
+                        <div class="school">Estácio</div>
+                        <div class="period">mai 2025 - dez 2027</div>
+                    </div>
+                    <div class="degree">Graduação em Banco de Dados</div>
+                    <div class="description">
+                        Principais disciplinas concluídas: Banco de Dados, Fundamentos de Redes, 
+                        Introdução à Segurança da Informação, Computação em Nuvem e Gestão de Serviços de TI, 
+                        Desenvolvimento Web (HTML5, CSS, JavaScript, PHP), 
+                        Pensamento Computacional, Arquitetura de Computadores, Paradigmas de Programação em Python 
+                        e Comunicação entre Aplicações.
+                    </div>
+
+                </div>
+
+                <div class="education-item">
+                    <div class="education-header">
+                        <div class="school">B7web</div>
+                        <div class="period">dez 2023 - dez 2025</div>
+                    </div>
+                    <div class="degree">Técnico em Programação de Computadores</div>
+                    <div class="description">Formação técnica com foco em desenvolvimento web, frameworks modernos, APIs, banco de dados e conteúdo digital</div>
+                </div>
+
+                <div class="education-item">
+                    <div class="education-header">
+                        <div class="school">Alura</div>
+                        <div class="period">2023 - 2024</div>
+                    </div>
+                    <div class="degree">Técnico em Desenvolvimento Web</div>
+                    <div class="description">Desenvolvimento Web, Conteúdo Digital/Multimídia</div>
+                </div>
+
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-bullseye"></i> Objetivo Profissional</h2>
+                <p class="description">
+                    Busco uma posição como Desenvolvedor Full-Stack onde possa aplicar minhas habilidades em PHP, 
+                    Laravel, APIs e banco de dados para desenvolver soluções robustas e escaláveis. 
+                    Interesso-me por projetos desafiadores que envolvam integração de sistemas, 
+                    desenvolvimento de APIs, e-commerce, sistemas de pagamento e aplicações empresariais complexas.
+                </p>
+                <p class="description" style="margin-top: 10px;">
+                    Tenho como objetivo contribuir com equipes ágeis, participar do ciclo completo de desenvolvimento 
+                    e crescer profissionalmente em um ambiente inovador que valorize a qualidade técnica e a entrega de valor.
+                </p>
+            </div>
+        </div>
+    </div>   
+</body>
+
+</html>

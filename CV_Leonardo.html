@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currículo - Leonardo George</title>
+    <style>
+        :root {
+            --primary-color: #0066cc;
+            --secondary-color: #cc0000;
+            --accent-color: #009900;
+            --light-bg: #f5f7fa;
+            --dark-text: #333333;
+            --light-text: #666666;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark-text);
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .resume-container {
+            display: flex;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        /* Coluna Esquerda */
+        .left-column {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #004d99 100%);
+            color: white;
+            padding: 40px 30px;
+            width: 35%;
+            min-width: 300px;
+        }
+
+        /* Coluna Direita */
+        .right-column {
+            padding: 40px;
+            width: 65%;
+        }
+
+        /* Cabeçalho */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .name {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .title {
+            font-size: 18px;
+            font-weight: 400;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        .location {
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        /* Seções */
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .left-column .section-title {
+            border-bottom-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .right-column .section-title {
+            color: var(--primary-color);
+            border-bottom-color: #e0e0e0;
+        }
+
+        /* Contato */
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 15px;
+        }
+
+        /* Competências */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .skill-tag {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Experiência */
+        .experience-item,
+        .education-item {
+            margin-bottom: 25px;
+        }
+
+        .experience-header,
+        .education-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .company,
+        .school {
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--primary-color);
+        }
+
+        .period {
+            color: var(--light-text);
+            font-weight: 500;
+        }
+
+        .role,
+        .degree {
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .description {
+            color: var(--light-text);
+            font-size: 15px;
+        }
+
+        /* Lista de responsabilidades */
+        .responsibilities {
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+
+        .responsibilities li {
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        /* Certificações */
+        .certifications {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .cert-badge {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Destaque */
+        .highlight-box {
+            background: linear-gradient(to right, rgba(0, 102, 204, 0.1), rgba(0, 153, 0, 0.1));
+            border-left: 4px solid var(--accent-color);
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .highlight-title {
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Responsividade */
+        @media (max-width: 900px) {
+            .resume-container {
+                flex-direction: column;
+            }
+
+            .left-column,
+            .right-column {
+                width: 100%;
+            }
+
+            .left-column {
+                padding: 30px 20px;
+            }
+        }
+
+        @media print {
+            body {
+                padding: 0;
+            }
+
+            .resume-container {
+                box-shadow: none;
+            }
+        }
+
+        .icon {
+            width: 18px;
+            text-align: center;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="resume-container">
+        <!-- Coluna Esquerda -->
+        <div class="left-column">
+            <div class="header">
+                <h1 class="name">Leonardo George M. P. Dias</h1>
+                <div class="title">Profissional de Banco de Dados | DBA | Analista de Dados</div>
+                <div class="location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    Conchal, São Paulo, Brasil
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-address-card"></i> Contato</h2>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="icon"><i class="fab fa-whatsapp"></i></div>
+                        <div>19 9 9291-0374 (WhatsApp)</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon"><i class="fas fa-envelope"></i></div>
+                        <div>leonardogeorge30@proton.me</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon"><i class="fas fa-envelope"></i></div>
+                        <div>leonardogeorge30@gmail.com</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon"><i class="fab fa-linkedin"></i></div>
+                        <div>linkedin.com/in/leonardo-george-m-p-dias-65723230b</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon"><i class="fas fa-home"></i></div>
+                        <div>Av. Manoel Gonçalves Neto, 2400 - Alemanha, Conchal - SP</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-star"></i> Competências Principais</h2>
+                <div class="skills-grid">
+                    <div class="skill-tag">Modelagem de Dados</div>
+                    <div class="skill-tag">SQL Avançado | PDO</div>
+                    <div class="skill-tag">Administração de BD</div>
+                    <div class="skill-tag">Otimização de Queries</div>
+                    <div class="skill-tag">MySQL | PostgreSQL</div>
+                    <div class="skill-tag">Banco de Dados NoSQL</div>
+                    <div class="skill-tag">Segurança de Dados</div>
+                    <div class="skill-tag">Backup e Recovery</div>
+                    <div class="skill-tag">Business Intelligence</div>
+                    <div class="skill-tag">Governança de Dados</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-certificate"></i> Certificações</h2>
+                <div class="certifications">
+                    <div class="cert-badge">Bancos de Dados</div>
+                    <div class="cert-badge">SQL do Zero</div>
+                    <div class="cert-badge">PDO & PHP</div>
+                    <div class="cert-badge">Banco de Dados NoSQL</div>
+                    <div class="cert-badge">Modelagem de Sistemas</div>
+                    <div class="cert-badge">Python para Análise de Dados</div>
+                    <div class="cert-badge">Big Data com Python</div>
+                    <div class="cert-badge">Docker</div>
+                    <div class="cert-badge">Computação em Nuvem</div>
+                    <div class="cert-badge">Governança de Dados</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-code"></i> Tecnologias</h2>
+                <div class="skills-grid">
+                    <div class="skill-tag">MySQL</div>
+                    <div class="skill-tag">PostgreSQL</div>
+                    <div class="skill-tag">SQL Server</div>
+                    <div class="skill-tag">NoSQL (MongoDB)</div>
+                    <div class="skill-tag">Python</div>
+                    <div class="skill-tag">PHP/PDO</div>
+                    <div class="skill-tag">Docker</div>
+                    <div class="skill-tag">AWS/Azure</div>
+                    <div class="skill-tag">Power BI</div>
+                    <div class="skill-tag">APIs RESTful & SOAP</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Coluna Direita -->
+        <div class="right-column">
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-user"></i> Resumo Profissional</h2>
+                <p class="description">
+                    Profissional de Banco de Dados em formação pela Estácio, com foco em administração, modelagem e otimização de bancos de dados relacionais. Minha trajetória inclui conhecimentos sólidos em SQL, modelagem de dados, segurança da informação e integração entre sistemas.
+                </p>
+                <p class="description" style="margin-top: 10px;">
+                    Experiência prática com MySQL, PostgreSQL, desenvolvimento de queries complexas, stored procedures, triggers e otimização de performance. Possuo conhecimentos complementares em Python para análise de dados, Docker para containerização e fundamentos de computação em nuvem (AWS/Azure).
+                </p>
+
+                <div class="highlight-box">
+                    <div class="highlight-title">
+                        <i class="fas fa-database"></i>
+                        Especialista em Banco de Dados
+                    </div>
+                    <p class="description">
+                        Formação acadêmica e certificações complementares focadas em banco de dados, com habilidades para:
+                    </p>
+                    <ul class="responsibilities" style="margin-top: 10px;">
+                        <li><strong>Modelagem de Dados:</strong> Criação de modelos conceituais, lógicos e físicos, normalização, diagramas ER e documentação de estruturas</li>
+                        <li><strong>SQL Avançado:</strong> Desenvolvimento de queries complexas, subconsultas, joins, funções de janela, CTEs e otimização de execução</li>
+                        <li><strong>Administração:</strong> Gerenciamento de usuários, permissões, backups, recovery, monitoramento e tuning de performance</li>
+                        <li><strong>Segurança:</strong> Implementação de políticas de acesso, criptografia, prevenção contra SQL injection e auditoria de dados</li>
+                        <li><strong>Integração:</strong> Conexão de bancos de dados com aplicações via APIs, PDO, e ferramentas de ETL para análise de dados</li>
+                        <li><strong>Big Data:</strong> Noções de bancos NoSQL, processamento de grandes volumes e análise com Python</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-briefcase"></i> Experiência Profissional</h2>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div class="company">OGSTEC</div>
+                        <div class="period">jan 2024 - jul 2024 (7 meses)</div>
+                    </div>
+                    <div class="role">Desenvolvedor Front-End | Freelancer</div>
+                    <div class="description">Mogi Guaçu, São Paulo, Brasil</div>
+                    <ul class="responsibilities">
+                        <li>Desenvolvimento de interfaces web com foco em usabilidade e experiência do usuário</li>
+                        <li>Criação de layouts responsivos e funcionais utilizando HTML, CSS e JavaScript</li>
+                        <li>Integração com APIs para consumo e exibição de dados dinâmicos</li>
+                        <li>Colaboração em melhorias de desempenho e usabilidade das aplicações</li>
+                    </ul>
+                </div>
+
+                <!-- Experiência adicional focada em banco de dados (projetos acadêmicos/pessoais) -->
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div class="company">Projetos Acadêmicos e Pessoais</div>
+                        <div class="period">2024 - 2025</div>
+                    </div>
+                    <div class="role">Análise e Modelagem de Dados</div>
+                    <div class="description">Projetos práticos em Banco de Dados</div>
+                    <ul class="responsibilities">
+                        <li>Modelagem e implementação de banco de dados relacionais para sistemas de controle e gestão</li>
+                        <li>Desenvolvimento de queries complexas para relatórios e análise de dados</li>
+                        <li>Implementação de procedures, functions e triggers para automação de processos</li>
+                        <li>Estudos de otimização de performance e tuning de consultas SQL</li>
+                        <li>Integração de banco de dados com Python para análise e visualização de dados</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Formação Acadêmica</h2>
+
+                <div class="education-item">
+                    <div class="education-header">
+                        <div class="school">Estácio</div>
+                        <div class="period">mai 2025 - dez 2027</div>
+                    </div>
+                    <div class="degree">Tecnologia em Banco de Dados</div>
+                    <div class="description">
+                        <strong>Disciplinas concluídas:</strong> Banco de Dados, Fundamentos de Redes, 
+                        Introdução à Segurança da Informação, Computação em Nuvem, Gestão de Serviços de TI.
+                        <br><br>
+                        <strong>Disciplinas em andamento:</strong> Desenvolvimento Web (HTML5, CSS, JavaScript, PHP), 
+                        Pensamento Computacional, Arquitetura de Computadores, Paradigmas de Programação em Python, 
+                        Comunicação entre Aplicações.
+                        <br><br>
+                        <strong>Disciplinas a cursar:</strong> Tópicos de Big Data em Python, Programação Orientada a Objetos em Java, 
+                        Sistemas Operacionais, Modelagem de Sistemas em UML, Programação em Python para Análise de Dados, 
+                        Sistemas de Informação e Sociedade, Banco de Dados NoSQL, Inteligência Artificial para Devs, 
+                        Métodos Ágeis com Scrum, Banco de Dados de Informações Geográficas, Governança de Dados, 
+                        Administração de Banco de Dados, Performance em Banco de Dados: Tuning e Segurança, Business Intelligence (BI), 
+                        Programação Cliente Servidor, Sistemas Distribuídos e Computação Paralela.
+                    </div>
+                </div>
+
+                <div class="education-item">
+                    <div class="education-header">
+                        <div class="school">B7web</div>
+                        <div class="period">dez 2023 - dez 2025</div>
+                    </div>
+                    <div class="degree">Técnico em Programação de Computadores</div>
+                    <div class="description">Formação técnica com foco em desenvolvimento web, APIs, banco de dados e conteúdo digital</div>
+                </div>
+
+                <div class="education-item">
+                    <div class="education-header">
+                        <div class="school">Alura</div>
+                        <div class="period">2023 - 2024</div>
+                    </div>
+                    <div class="degree">Técnico em Desenvolvimento Web</div>
+                    <div class="description">Desenvolvimento Web, Conteúdo Digital/Multimídia</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title"><i class="fas fa-bullseye"></i> Objetivo Profissional</h2>
+                <p class="description">
+                    Busco uma posição na área de Banco de Dados como DBA, Analista de Dados ou Desenvolvedor Back-End, onde possa aplicar meus conhecimentos em modelagem, administração e otimização de bancos de dados, contribuindo para a integridade, segurança e performance das informações.
+                </p>
+                <p class="description" style="margin-top: 10px;">
+                    Tenho interesse em atuar com modelagem de dados, SQL avançado, administração de bancos de dados relacionais, análise de dados com Python e Business Intelligence, buscando sempre entregar soluções eficientes e escaláveis que agreguem valor aos negócios.
+                </p>
+            </div>
+        </div>
+    </div>   
+</body>
+
+</html>
